@@ -18,5 +18,8 @@
 #include <thread>
 #include <chrono>
 #include <fstream>
+#include <functional>
+
+#include "logger/logger.hpp"
 
 using namespace std::chrono_literals;
