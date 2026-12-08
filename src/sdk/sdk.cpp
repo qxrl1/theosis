@@ -18,6 +18,7 @@ namespace sdk
 	{
 		GET_INTERFACE(IBaseClientDLL, g_BaseClient, "client.dll", consts::i::VCLIENTDLL);
 		GET_INTERFACE(IClientEntityList, g_EntityList, "client.dll", consts::i::VCLIENTENTITYLIST);
+		GET_INTERFACE(IVEngineClient, g_EngineClient, "engine.dll", consts::i::VENGINECLIENT);
 	}	
 
 	uint32_t* create_interface(const char* mod_name, const char* interface_name)

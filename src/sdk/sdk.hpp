@@ -3,11 +3,13 @@
 
 #include "interfaces/ibaseclientdll.hpp"
 #include "interfaces/icliententitylist.hpp"
+#include "interfaces/ivengineclient.hpp"
 
 #define DEFINE_INTERFACE(type, name) inline type* name
 
 DEFINE_INTERFACE(sdk::IBaseClientDLL, g_BaseClient);
 DEFINE_INTERFACE(sdk::IClientEntityList, g_EntityList);
+DEFINE_INTERFACE(sdk::IVEngineClient, g_EngineClient);
 
 namespace sdk 
 {
