@@ -1,6 +1,8 @@
 #pragma once
 #include "lua.hpp"
 
+#include "libs/theosis.hpp"
+
 namespace theosis
 {
 	bool LuaEngine::init()
@@ -12,6 +14,8 @@ namespace theosis
 		}
 
 		luaL_openlibs(m_L);
+
+		lua::theosis::open_theosislib(m_L);
 
 		return true;
 	}

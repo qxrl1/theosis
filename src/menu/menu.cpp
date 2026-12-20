@@ -8,6 +8,8 @@
 
 #include "features/features.hpp"
 
+#include "lua/lua.hpp"
+
 static bool entity_menu = false;
 static sdk::ClientClass* selected_client = nullptr;
 
@@ -34,6 +36,15 @@ namespace theosis
 			ImGui::Checkbox("Esp", &g_settings->visuals.enabled);
 			ImGui::Checkbox("Box", &g_settings->visuals.boxEnabled);
 			ImGui::Checkbox("Health", &g_settings->visuals.healthEnabled);
+
+			ImGui::SeparatorText("Lua");
+			static char buffer[1024];
+			ImGui::InputTextMultiline("##editor", buffer, sizeof(buffer), ImVec2(ImGui::GetWindowSize().x - 20, 120));
+
+			if (ImGui::Button("execute"))
+			{
+				g_lua->execute_str(buffer);
+			}
 		}
 		ImGui::End();
 	}
