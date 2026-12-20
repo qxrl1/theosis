@@ -6,6 +6,7 @@
 #include "renderer/renderer.hpp"
 #include "menu/menu.hpp"
 #include "hooks/hooks.hpp"
+#include "lua/lua.hpp"
 
 namespace theosis 
 {
@@ -41,6 +42,12 @@ bool __stdcall theosis::main_thread(const HMODULE hModule)
 	{
 		LOG_FATAL("Failed to init renderer");
 	}
+
+	g_lua = std::make_unique<LuaEngine>();
+	if (!g_lua->init())
+	{
+		LOG_FATAL("Failed to initialize lua.");
+	}
 	
 	g_menu = std::make_unique<Menu>();
 
@@ -56,6 +63,7 @@ bool __stdcall theosis::main_thread(const HMODULE hModule)
 	LOG_INFO("Farewell!");
 
 	g_Hooking->disable();
+	g_lua->kill();
 	g_logger->kill();
 
 	FreeLibraryAndExitThread(hModule, 0);
